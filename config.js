@@ -7,10 +7,10 @@ const SITE = {
   social: {
     YouTube: "https://www.youtube.com/@IamAmalDas",
     Facebook: "https://facebook.com/iamamaldas",
-    Instagram: "",
-    "Ajker News": "https://ajkernews.in"
+    Instagram: ""
   },
   tools: [
+    { name: "Ajker News", text: "Daily news and current affairs quiz.", url: "https://ajkernews.in" },
     { name: "Photo Studio", text: "Edit, crop and print passport photos.", url: "https://gradeadigital.github.io/" },
     { name: "PDF Maker", text: "Turn photos and documents into PDF files.", url: "https://gradeadigital.github.io/" },
     { name: "Form Fill-up Help", text: "Online applications and document support.", url: "https://gradeadigital.github.io/" }
