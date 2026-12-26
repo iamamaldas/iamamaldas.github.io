@@ -82,9 +82,10 @@ body{background-image:linear-gradient(#ffb3470d 1px,transparent 1px),linear-grad
 
   <footer>
     <p>Content is for educational and entertainment purposes only. Financial information is not professional advice. Please consult an expert before making financial decisions.</p>
-    <p>&copy; 2026 Amal Das</p>
+    <p>&copy; <span id="year">2026</span> Amal Das</p>
   </footer>
 </div>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 <script src="config.js"></script>
 <script>
 function add(box, cls, href, label) {
