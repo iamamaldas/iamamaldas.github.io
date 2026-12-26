@@ -7,7 +7,7 @@ const SITE = {
   social: {
     YouTube: "https://www.youtube.com/@IamAmalDas",
     Facebook: "https://facebook.com/iamamaldas",
-    Instagram: ""
+    Instagram: "https://www.instagram.com/iamamaldas"
   },
   tools: [
     { name: "Ajker News", text: "Daily news and current affairs quiz.", url: "https://ajkernews.in" },
