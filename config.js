@@ -1,7 +1,7 @@
 // Edit only this file to change contacts, social links and tools.
 // Leave a value empty ("") to hide that button.
 const SITE = {
-  email: "",      // example: "you@example.com"
+  email: "a.contactcare@gmail.com",      // example: "you@example.com"
   phone: "",      // with country code, example: "+91XXXXXXXXXX"
   whatsapp: "",   // digits only, example: "91XXXXXXXXXX"
   social: {
