@@ -1,0 +1,18 @@
+// Edit only this file to change contacts, social links and tools.
+// Leave a value empty ("") to hide that button.
+const SITE = {
+  email: "",      // example: "you@example.com"
+  phone: "",      // with country code, example: "+91XXXXXXXXXX"
+  whatsapp: "",   // digits only, example: "91XXXXXXXXXX"
+  social: {
+    YouTube: "https://www.youtube.com/@IamAmalDas",
+    Facebook: "https://facebook.com/iamamaldas",
+    Instagram: "",
+    "Ajker News": "https://ajkernews.in"
+  },
+  tools: [
+    { name: "Photo Studio", text: "Edit, crop and print passport photos.", url: "https://gradeadigital.github.io/" },
+    { name: "PDF Maker", text: "Turn photos and documents into PDF files.", url: "https://gradeadigital.github.io/" },
+    { name: "Form Fill-up Help", text: "Online applications and document support.", url: "https://gradeadigital.github.io/" }
+  ]
+};
