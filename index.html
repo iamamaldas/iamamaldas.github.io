@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<title>Amal Das | News, Finance, Tech & Vlogs</title>
+<meta name="description" content="Daily news, finance insights, tech tips and daily vlogs by Amal Das, explained in a simple way.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a14;--text:#eef1f8;--muted:#97a0b8;--amber:#ffb347;--line:#ffffff1a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:300 16px/1.7 Sora,system-ui,sans-serif}
+.wrap{width:min(920px,100% - 40px);margin:auto}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{width:42px;height:42px;border-radius:50%;border:1px solid var(--amber);color:var(--amber);display:grid;place-items:center;font-weight:700}
+nav .links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+nav .links a:hover{color:var(--amber)}
+header{padding:56px 0 40px}
+h1{font-size:clamp(3.2rem,13vw,7.5rem);line-height:1;letter-spacing:-.05em;font-weight:700}
+header p{color:var(--muted);max-width:34em;margin:22px 0 30px}
+.btn{display:inline-block;padding:13px 26px;border-radius:40px;border:1px solid var(--line);font-weight:500;font-size:14px;margin:0 10px 12px 0;transition:.25s}
+.btn.main{background:var(--amber);border-color:var(--amber);color:var(--bg)}
+.btn:hover{box-shadow:0 0 26px #ffb34766;border-color:var(--amber)}
+.screen{position:relative;padding:1px;border-radius:20px;background:linear-gradient(120deg,var(--amber),#ffffff14 40%,#ffffff14 60%,var(--amber));box-shadow:0 30px 90px -30px #ffb34755}
+.screen img{display:block;width:100%;border-radius:19px}
+section{padding:80px 0 0}
+h2{font-size:1.7rem;font-weight:500;letter-spacing:-.02em;margin-bottom:18px}
+.row{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;padding:26px 0;border-top:1px solid var(--line);transition:padding .25s}
+.row:hover{padding-left:14px;border-color:var(--amber)}
+.row h3{font-weight:500;font-size:1.15rem}
+.row p{color:var(--muted)}
+footer{margin-top:80px;padding:30px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700}
+body{background-image:linear-gradient(#ffb3470d 1px,transparent 1px),linear-gradient(90deg,#ffb3470d 1px,transparent 1px);background-size:56px 56px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.tool{display:block;padding:24px;background:var(--bg);border:1px solid var(--line);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);transition:.25s}
+.tool:hover{border-color:var(--amber);background:#141622}
+.tool h3{font-weight:500;color:var(--amber)}
+.tool p{color:var(--muted);font-size:14px}
+@media(max-width:420px){.brand{font-size:0}nav .links{gap:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><img src="logo.svg" alt="" width="44" height="44">Amal Das</a>
+    <div class="links"><a href="#topics">Topics</a><a href="#tools">Tools</a><a href="#connect">Contact</a></div>
+  </nav>
+
+  <header>
+    <h1>Amal Das</h1>
+    <p>Daily news, finance insights, tech tips and daily vlogs, explained in a simple way.</p>
+    <a class="btn main" href="https://www.youtube.com/@IamAmalDas?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+    <a class="btn" href="https://www.youtube.com/@IamAmalDas/videos" target="_blank" rel="noopener">Watch videos</a>
+  </header>
+
+  <div class="screen"><img src="banner.jpg" alt="Amal Das at his studio desk"></div>
+
+  <section id="topics">
+    <h2>What you will find here</h2>
+    <div class="row"><h3>Daily News</h3><p>Important updates of the day in clear, simple words.</p></div>
+    <div class="row"><h3>Finance Insights</h3><p>Money topics broken down so anyone can follow.</p></div>
+    <div class="row"><h3>Tech Tips</h3><p>Useful tricks for your phone, apps and the internet.</p></div>
+    <div class="row"><h3>Daily Vlogs</h3><p>Everyday moments from the journey.</p></div>
+  </section>
+
+  <section id="tools">
+    <h2>Tools and services</h2>
+    <div class="tools" id="toolList"></div>
+  </section>
+
+  <section id="connect">
+    <h2>Stay connected</h2>
+    <div id="links"></div>
+  </section>
+
+  <footer>
+    <p>Content is for educational and entertainment purposes only. Financial information is not professional advice. Please consult an expert before making financial decisions.</p>
+    <p>&copy; 2026 Amal Das</p>
+  </footer>
+</div>
+<script src="config.js"></script>
+<script>
+function add(box, cls, href, label) {
+  const a = document.createElement("a");
+  a.className = cls; a.href = href; a.textContent = label;
+  if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
+  document.getElementById(box).appendChild(a);
+  return a;
+}
+SITE.tools.filter(t => t.url).forEach(t => {
+  const a = add("toolList", "tool", t.url, "");
+  const h = document.createElement("h3"), p = document.createElement("p");
+  h.textContent = t.name; p.textContent = t.text; a.append(h, p);
+});
+for (const [name, url] of Object.entries(SITE.social)) if (url) add("links", "btn", url, name);
+if (SITE.email) add("links", "btn main", "mailto:" + SITE.email, "Email me");
+if (SITE.phone) add("links", "btn main", "tel:" + SITE.phone, "Call me");
+if (SITE.whatsapp) add("links", "btn main", "https://wa.me/" + SITE.whatsapp, "WhatsApp");
+</script>
+</body>
+</html>
