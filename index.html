@@ -116,5 +116,32 @@ if (SITE.email) add("links", "btn main", "mailto:" + SITE.email, "Email me");
 if (SITE.phone) add("links", "btn main", "tel:" + SITE.phone, "Call me");
 if (SITE.whatsapp) add("links", "btn main", "https://wa.me/" + SITE.whatsapp, "WhatsApp");
 </script>
+<!-- Share button -->
+<style>
+.share-btn{position:fixed;right:18px;bottom:18px;z-index:99;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:1px solid var(--amber);background:var(--bg);color:var(--amber);cursor:pointer;box-shadow:0 6px 18px #0008}
+.share-btn:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.share-note{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:100;padding:8px 14px;border-radius:8px;background:var(--amber);color:var(--bg);font-size:13px;white-space:nowrap}
+footer{padding-bottom:80px}
+@media print{.share-btn,.share-note{display:none}}
+</style>
+<button type="button" class="share-btn" id="shareBtn" title="Share this page" aria-label="Share this page">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l8 7.5-8 7.5v-4.5c-6 0-9.5 2-12 5.5.5-6.5 4-11 12-11.5z"/></svg>
+</button>
+<script>
+document.getElementById("shareBtn").onclick = async () => {
+  const data = { title: document.title, url: location.href.split("#")[0] };
+  if (navigator.share) {
+    try { await navigator.share(data); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  const note = document.createElement("div");
+  note.className = "share-note";
+  note.setAttribute("role", "status");
+  try { await navigator.clipboard.writeText(data.url); note.textContent = "Link copied"; }
+  catch (e) { note.textContent = "Copy the link from the address bar"; }
+  document.body.appendChild(note);
+  setTimeout(() => note.remove(), 2500);
+};
+</script>
 </body>
 </html>
